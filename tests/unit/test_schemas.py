@@ -2,9 +2,9 @@
 
 from datetime import datetime
 
+from tracelens.schemas.case import CaseMetadata
 from tracelens.schemas.events import JournalEvent, Priority
 from tracelens.schemas.findings import DiagnosisResult, Finding, Severity
-from tracelens.schemas.case import CaseMetadata
 
 
 class TestJournalEvent:
@@ -19,10 +19,12 @@ class TestJournalEvent:
 
 class TestDiagnosisResult:
     def test_max_severity(self):
-        r = DiagnosisResult(findings=[
-            Finding(title="a", severity=Severity.INFO),
-            Finding(title="b", severity=Severity.CRITICAL),
-        ])
+        r = DiagnosisResult(
+            findings=[
+                Finding(title="a", severity=Severity.INFO),
+                Finding(title="b", severity=Severity.CRITICAL),
+            ]
+        )
         assert r.max_severity() == Severity.CRITICAL
 
     def test_empty_findings(self):

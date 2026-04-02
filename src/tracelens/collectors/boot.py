@@ -7,7 +7,12 @@ from datetime import datetime
 from pathlib import Path
 
 from tracelens.schemas.events import BootSession
-from tracelens.utils.platform import get_distro_name, is_macos, read_current_boot_id, supports_systemd
+from tracelens.utils.platform import (
+    get_distro_name,
+    is_macos,
+    read_current_boot_id,
+    supports_systemd,
+)
 from tracelens.utils.subprocess import run_cmd
 
 
@@ -47,11 +52,13 @@ def _parse_boots_json(output: str) -> list[BootSession]:
             except (ValueError, OSError):
                 pass
 
-        sessions.append(BootSession(
-            boot_id=boot_id,
-            boot_time=boot_time,
-            shutdown_time=shutdown_time,
-        ))
+        sessions.append(
+            BootSession(
+                boot_id=boot_id,
+                boot_time=boot_time,
+                shutdown_time=shutdown_time,
+            )
+        )
 
     if sessions:
         sessions[-1].is_current = True
@@ -119,12 +126,14 @@ def get_distro() -> str:
 def _collect_current_boot_only() -> list[BootSession]:
     boot_time = _get_current_boot_time()
 
-    return [BootSession(
-        boot_id=read_current_boot_id(),
-        boot_time=boot_time,
-        is_current=True,
-        kernel_version=get_kernel_version(),
-    )]
+    return [
+        BootSession(
+            boot_id=read_current_boot_id(),
+            boot_time=boot_time,
+            is_current=True,
+            kernel_version=get_kernel_version(),
+        )
+    ]
 
 
 def _get_current_boot_time() -> datetime | None:

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from tracelens.schemas.case import CaseMetadata
 from tracelens.schemas.findings import DiagnosisResult
-from tracelens.reports.markdown import generate_markdown
 
 
 def generate_html(
@@ -12,8 +11,6 @@ def generate_html(
     result: DiagnosisResult,
     system_snapshot: dict | None = None,
 ) -> str:
-    md_content = generate_markdown(metadata, result, system_snapshot)
-
     sev_colors = {
         "critical": "#dc3545",
         "warning": "#ffc107",
@@ -84,7 +81,9 @@ def generate_html(
 <body>
 <div class="header">
 <h1>TraceLens Report</h1>
-<p><strong>Case:</strong> {metadata.case_id} | <strong>Host:</strong> {metadata.hostname} | <strong>Severity:</strong> <span class="badge badge-{result.overall_severity.value}">{result.overall_severity.value.upper()}</span></p>
+<p><strong>Case:</strong> {metadata.case_id} | <strong>Host:</strong> {metadata.hostname}
+| <strong>Severity:</strong> <span class="badge badge-{result.overall_severity.value}">
+{result.overall_severity.value.upper()}</span></p>
 </div>
 """
 
@@ -94,7 +93,8 @@ def generate_html(
         html += f"""
 <div class="finding severity-{sev}">
   <h3>{i}. {finding.title}</h3>
-  <p><span class="badge badge-{sev}">{sev.upper()}</span> Confidence: {finding.confidence:.0%} | Pattern: <code>{finding.pattern}</code></p>
+  <p><span class="badge badge-{sev}">{sev.upper()}</span>
+  Confidence: {finding.confidence:.0%} | Pattern: <code>{finding.pattern}</code></p>
   <p>{finding.summary}</p>
 """
         if finding.evidence:

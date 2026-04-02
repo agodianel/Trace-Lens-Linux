@@ -20,6 +20,7 @@ console = Console()
 def doctor():
     """Check environment health and permissions."""
     from tracelens.doctor import run_doctor
+
     run_doctor()
 
 
@@ -32,6 +33,7 @@ def capture(
 ):
     """Capture structured system evidence into a local case."""
     from tracelens.capture import run_capture
+
     run_capture(since=since, boot=boot, unit=unit, tag=tag)
 
 
@@ -44,6 +46,7 @@ def diagnose(
 ):
     """Analyze the current system or a captured case."""
     from tracelens.diagnose import run_diagnose
+
     run_diagnose(case_id=case_id, since=since, boot=boot, unit=unit)
 
 
@@ -54,6 +57,7 @@ def report(
 ):
     """Generate a readable report from a captured case."""
     from tracelens.report import run_report
+
     run_report(case_id=case_id, fmt=fmt)
 
 
@@ -66,6 +70,7 @@ def ui(
 ):
     """Launch the local web dashboard."""
     from tracelens.dashboard import run_dashboard
+
     run_dashboard(host=host, port=port, open_browser=open, case_id=case_id)
 
 
@@ -76,6 +81,7 @@ def diff(
 ):
     """Compare two captured cases."""
     from tracelens.diff import run_diff
+
     run_diff(case_a=case_a, case_b=case_b)
 
 
@@ -85,6 +91,7 @@ def service(
 ):
     """Manage the optional background monitoring service."""
     from tracelens.service import run_service_command
+
     run_service_command(action=action)
 
 
@@ -92,6 +99,7 @@ def service(
 def list_cases():
     """List all captured cases."""
     from rich.table import Table
+
     from tracelens.storage import list_cases as _list_cases
 
     cases = _list_cases()

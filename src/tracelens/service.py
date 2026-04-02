@@ -8,7 +8,6 @@ from pathlib import Path
 
 from rich.console import Console
 
-from tracelens.config import get_storage_path
 from tracelens.utils.platform import supports_systemd
 from tracelens.utils.subprocess import run_cmd
 
@@ -169,8 +168,9 @@ def _logs() -> None:
 def service_loop() -> None:
     """Main service loop for background monitoring."""
     import time
-    from tracelens.config import load_settings
+
     from tracelens.capture import run_capture
+    from tracelens.config import load_settings
 
     settings = load_settings()
     interval = settings.service.polling_interval
@@ -187,5 +187,6 @@ def service_loop() -> None:
 
 if __name__ == "__main__":
     import sys
+
     if "--run" in sys.argv:
         service_loop()

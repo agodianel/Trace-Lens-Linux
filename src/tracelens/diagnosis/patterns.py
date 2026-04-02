@@ -43,37 +43,41 @@ def detect_restart_loops(
         for i in range(len(timestamps) - threshold + 1):
             window = timestamps[i + threshold - 1] - timestamps[i]
             if window <= timedelta(minutes=window_minutes):
-                findings.append(Finding(
-                    title=f"Service restart loop: {unit}",
-                    severity=Severity.WARNING,
-                    summary=f"{unit} restarted {threshold}+ times within {window_minutes} minutes",
-                    evidence=[f"Restart at {ts}" for ts in timestamps[i:i + threshold]],
-                    affected_components=[unit],
-                    confidence=0.8,
-                    pattern="restart-loop",
-                    recommended_commands=[
-                        f"journalctl -u {unit} --since '{timestamps[i]}'",
-                        f"systemctl status {unit}",
-                    ],
-                ))
+                findings.append(
+                    Finding(
+                        title=f"Service restart loop: {unit}",
+                        severity=Severity.WARNING,
+                        summary=f"{unit} restarted {threshold}+ times within {window_minutes} minutes",
+                        evidence=[f"Restart at {ts}" for ts in timestamps[i : i + threshold]],
+                        affected_components=[unit],
+                        confidence=0.8,
+                        pattern="restart-loop",
+                        recommended_commands=[
+                            f"journalctl -u {unit} --since '{timestamps[i]}'",
+                            f"systemctl status {unit}",
+                        ],
+                    )
+                )
                 break
 
     # Also flag currently failed services
     for svc in services:
         if svc.active_state == "failed":
-            findings.append(Finding(
-                title=f"Failed service: {svc.name}",
-                severity=Severity.WARNING,
-                summary=f"{svc.name} is in failed state ({svc.sub_state})",
-                evidence=[f"Active: {svc.active_state}, Sub: {svc.sub_state}"],
-                affected_components=[svc.name],
-                confidence=0.95,
-                pattern="service-failed",
-                recommended_commands=[
-                    f"systemctl status {svc.name}",
-                    f"journalctl -u {svc.name} -n 50",
-                ],
-            ))
+            findings.append(
+                Finding(
+                    title=f"Failed service: {svc.name}",
+                    severity=Severity.WARNING,
+                    summary=f"{svc.name} is in failed state ({svc.sub_state})",
+                    evidence=[f"Active: {svc.active_state}, Sub: {svc.sub_state}"],
+                    affected_components=[svc.name],
+                    confidence=0.95,
+                    pattern="service-failed",
+                    recommended_commands=[
+                        f"systemctl status {svc.name}",
+                        f"journalctl -u {svc.name} -n 50",
+                    ],
+                )
+            )
 
     return findings
 
@@ -99,20 +103,22 @@ def detect_oom_events(kernel_events: list[KernelEvent]) -> list[Finding]:
         if m:
             killed_procs.append(m.group(1))
 
-    return [Finding(
-        title="OOM killer activity detected",
-        severity=Severity.CRITICAL,
-        summary=f"Kernel OOM killer was invoked {len(oom_events)} time(s)",
-        evidence=[ev.message[:200] for ev in oom_events[:5]],
-        affected_components=killed_procs or ["system memory"],
-        confidence=0.95,
-        pattern="oom-kill",
-        recommended_commands=[
-            "dmesg | grep -i oom",
-            "free -h",
-            "ps aux --sort=-%mem | head -20",
-        ],
-    )]
+    return [
+        Finding(
+            title="OOM killer activity detected",
+            severity=Severity.CRITICAL,
+            summary=f"Kernel OOM killer was invoked {len(oom_events)} time(s)",
+            evidence=[ev.message[:200] for ev in oom_events[:5]],
+            affected_components=killed_procs or ["system memory"],
+            confidence=0.95,
+            pattern="oom-kill",
+            recommended_commands=[
+                "dmesg | grep -i oom",
+                "free -h",
+                "ps aux --sort=-%mem | head -20",
+            ],
+        )
+    ]
 
 
 def detect_disk_pressure(resources: ResourceSnapshot | None) -> list[Finding]:
@@ -122,33 +128,37 @@ def detect_disk_pressure(resources: ResourceSnapshot | None) -> list[Finding]:
     findings = []
     for fs in resources.filesystems:
         if fs.use_percent >= 95:
-            findings.append(Finding(
-                title=f"Filesystem critically full: {fs.mountpoint}",
-                severity=Severity.CRITICAL,
-                summary=f"{fs.mountpoint} ({fs.device}) is {fs.use_percent:.0f}% full",
-                evidence=[f"{fs.used_kb // 1024}MB used of {fs.total_kb // 1024}MB"],
-                affected_components=[fs.mountpoint, fs.device],
-                confidence=0.99,
-                pattern="disk-full",
-                recommended_commands=[
-                    f"df -h {fs.mountpoint}",
-                    f"du -sh {fs.mountpoint}/* 2>/dev/null | sort -rh | head -10",
-                ],
-            ))
+            findings.append(
+                Finding(
+                    title=f"Filesystem critically full: {fs.mountpoint}",
+                    severity=Severity.CRITICAL,
+                    summary=f"{fs.mountpoint} ({fs.device}) is {fs.use_percent:.0f}% full",
+                    evidence=[f"{fs.used_kb // 1024}MB used of {fs.total_kb // 1024}MB"],
+                    affected_components=[fs.mountpoint, fs.device],
+                    confidence=0.99,
+                    pattern="disk-full",
+                    recommended_commands=[
+                        f"df -h {fs.mountpoint}",
+                        f"du -sh {fs.mountpoint}/* 2>/dev/null | sort -rh | head -10",
+                    ],
+                )
+            )
         elif fs.use_percent >= 85:
-            findings.append(Finding(
-                title=f"Filesystem nearing full: {fs.mountpoint}",
-                severity=Severity.WARNING,
-                summary=f"{fs.mountpoint} ({fs.device}) is {fs.use_percent:.0f}% full",
-                evidence=[f"{fs.available_kb // 1024}MB remaining"],
-                affected_components=[fs.mountpoint],
-                confidence=0.9,
-                pattern="disk-pressure",
-                recommended_commands=[
-                    f"df -h {fs.mountpoint}",
-                    f"du -sh {fs.mountpoint}/* 2>/dev/null | sort -rh | head -10",
-                ],
-            ))
+            findings.append(
+                Finding(
+                    title=f"Filesystem nearing full: {fs.mountpoint}",
+                    severity=Severity.WARNING,
+                    summary=f"{fs.mountpoint} ({fs.device}) is {fs.use_percent:.0f}% full",
+                    evidence=[f"{fs.available_kb // 1024}MB remaining"],
+                    affected_components=[fs.mountpoint],
+                    confidence=0.9,
+                    pattern="disk-pressure",
+                    recommended_commands=[
+                        f"df -h {fs.mountpoint}",
+                        f"du -sh {fs.mountpoint}/* 2>/dev/null | sort -rh | head -10",
+                    ],
+                )
+            )
 
     return findings
 
@@ -161,45 +171,51 @@ def detect_memory_pressure(resources: ResourceSnapshot | None) -> list[Finding]:
     findings = []
 
     if used_pct >= 95:
-        findings.append(Finding(
-            title="Critical memory pressure",
-            severity=Severity.CRITICAL,
-            summary=f"Memory usage at {used_pct:.0f}%",
-            evidence=[
-                f"Total: {resources.mem_total_kb // 1024}MB",
-                f"Available: {resources.mem_available_kb // 1024}MB",
-            ],
-            affected_components=["system memory"],
-            confidence=0.9,
-            pattern="memory-pressure",
-            recommended_commands=["free -h", "ps aux --sort=-%mem | head -15"],
-        ))
+        findings.append(
+            Finding(
+                title="Critical memory pressure",
+                severity=Severity.CRITICAL,
+                summary=f"Memory usage at {used_pct:.0f}%",
+                evidence=[
+                    f"Total: {resources.mem_total_kb // 1024}MB",
+                    f"Available: {resources.mem_available_kb // 1024}MB",
+                ],
+                affected_components=["system memory"],
+                confidence=0.9,
+                pattern="memory-pressure",
+                recommended_commands=["free -h", "ps aux --sort=-%mem | head -15"],
+            )
+        )
     elif used_pct >= 85:
-        findings.append(Finding(
-            title="High memory usage",
-            severity=Severity.WARNING,
-            summary=f"Memory usage at {used_pct:.0f}%",
-            evidence=[f"Available: {resources.mem_available_kb // 1024}MB"],
-            affected_components=["system memory"],
-            confidence=0.8,
-            pattern="memory-pressure",
-            recommended_commands=["free -h"],
-        ))
+        findings.append(
+            Finding(
+                title="High memory usage",
+                severity=Severity.WARNING,
+                summary=f"Memory usage at {used_pct:.0f}%",
+                evidence=[f"Available: {resources.mem_available_kb // 1024}MB"],
+                affected_components=["system memory"],
+                confidence=0.8,
+                pattern="memory-pressure",
+                recommended_commands=["free -h"],
+            )
+        )
 
     # Swap usage
     if resources.swap_total_kb > 0:
         swap_pct = (resources.swap_used_kb / resources.swap_total_kb) * 100
         if swap_pct >= 80:
-            findings.append(Finding(
-                title="Heavy swap usage",
-                severity=Severity.WARNING,
-                summary=f"Swap usage at {swap_pct:.0f}%",
-                evidence=[f"Swap used: {resources.swap_used_kb // 1024}MB of {resources.swap_total_kb // 1024}MB"],
-                affected_components=["swap"],
-                confidence=0.85,
-                pattern="swap-pressure",
-                recommended_commands=["free -h", "swapon --show"],
-            ))
+            findings.append(
+                Finding(
+                    title="Heavy swap usage",
+                    severity=Severity.WARNING,
+                    summary=f"Swap usage at {swap_pct:.0f}%",
+                    evidence=[f"Swap used: {resources.swap_used_kb // 1024}MB of {resources.swap_total_kb // 1024}MB"],
+                    affected_components=["swap"],
+                    confidence=0.85,
+                    pattern="swap-pressure",
+                    recommended_commands=["free -h", "swapon --show"],
+                )
+            )
 
     return findings
 
@@ -226,16 +242,18 @@ def detect_kernel_warnings(kernel_events: list[KernelEvent]) -> list[Finding]:
             sev = Severity.WARNING
             if any(e.level in ("crit", "err") for e in events):
                 sev = Severity.WARNING
-            findings.append(Finding(
-                title=f"Repeated kernel warning: {sig[:50]}",
-                severity=sev,
-                summary=f"{len(events)} occurrences of kernel warning pattern",
-                evidence=[e.message[:150] for e in events[:3]],
-                affected_components=["kernel"],
-                confidence=0.7,
-                pattern="kernel-warning-burst",
-                recommended_commands=["dmesg --level=err,warn"],
-            ))
+            findings.append(
+                Finding(
+                    title=f"Repeated kernel warning: {sig[:50]}",
+                    severity=sev,
+                    summary=f"{len(events)} occurrences of kernel warning pattern",
+                    evidence=[e.message[:150] for e in events[:3]],
+                    affected_components=["kernel"],
+                    confidence=0.7,
+                    pattern="kernel-warning-burst",
+                    recommended_commands=["dmesg --level=err,warn"],
+                )
+            )
 
     return findings
 
@@ -246,22 +264,28 @@ def detect_high_load(resources: ResourceSnapshot | None) -> list[Finding]:
 
     # Get CPU count for context
     import os
+
     try:
         cpu_count = os.cpu_count() or 1
     except Exception:
         cpu_count = 1
 
     if resources.load_1 > cpu_count * 2:
-        return [Finding(
-            title="Very high system load",
-            severity=Severity.WARNING,
-            summary=f"Load average {resources.load_1:.1f}/{resources.load_5:.1f}/{resources.load_15:.1f} (CPUs: {cpu_count})",
-            evidence=[f"1min load {resources.load_1:.1f} exceeds 2x CPU count ({cpu_count})"],
-            affected_components=["cpu", "scheduler"],
-            confidence=0.75,
-            pattern="high-load",
-            recommended_commands=["top -b -n 1 | head -20", "ps aux --sort=-%cpu | head -15"],
-        )]
+        return [
+            Finding(
+                title="Very high system load",
+                severity=Severity.WARNING,
+                summary=(
+                    f"Load average {resources.load_1:.1f}/{resources.load_5:.1f}"
+                    f"/{resources.load_15:.1f} (CPUs: {cpu_count})"
+                ),
+                evidence=[f"1min load {resources.load_1:.1f} exceeds 2x CPU count ({cpu_count})"],
+                affected_components=["cpu", "scheduler"],
+                confidence=0.75,
+                pattern="high-load",
+                recommended_commands=["top -b -n 1 | head -20", "ps aux --sort=-%cpu | head -15"],
+            )
+        ]
 
     return []
 
@@ -274,10 +298,7 @@ def detect_auth_failures(journal_events: list[JournalEvent]) -> list[Finding]:
         re.compile(r"Invalid user", re.IGNORECASE),
     ]
 
-    auth_fails = [
-        ev for ev in journal_events
-        if any(p.search(ev.message) for p in auth_patterns)
-    ]
+    auth_fails = [ev for ev in journal_events if any(p.search(ev.message) for p in auth_patterns)]
 
     if len(auth_fails) < 5:
         return []
@@ -286,21 +307,21 @@ def detect_auth_failures(journal_events: list[JournalEvent]) -> list[Finding]:
     sources = Counter(ev.syslog_identifier or ev.unit for ev in auth_fails)
     top_sources = sources.most_common(3)
 
-    return [Finding(
-        title="Repeated authentication failures",
-        severity=Severity.WARNING,
-        summary=f"{len(auth_fails)} authentication failures detected",
-        evidence=[
-            f"From {src}: {cnt} failures" for src, cnt in top_sources
-        ],
-        affected_components=["authentication", "pam"],
-        confidence=0.8,
-        pattern="auth-failures",
-        recommended_commands=[
-            "journalctl -t sshd | grep -i fail | tail -20",
-            "lastb | head -20",
-        ],
-    )]
+    return [
+        Finding(
+            title="Repeated authentication failures",
+            severity=Severity.WARNING,
+            summary=f"{len(auth_fails)} authentication failures detected",
+            evidence=[f"From {src}: {cnt} failures" for src, cnt in top_sources],
+            affected_components=["authentication", "pam"],
+            confidence=0.8,
+            pattern="auth-failures",
+            recommended_commands=[
+                "journalctl -t sshd | grep -i fail | tail -20",
+                "lastb | head -20",
+            ],
+        )
+    ]
 
 
 def detect_error_bursts(
@@ -309,8 +330,7 @@ def detect_error_bursts(
     threshold: int = 50,
 ) -> list[Finding]:
     error_events = [
-        ev for ev in journal_events
-        if ev.priority in (Priority.ERR, Priority.CRIT, Priority.ALERT, Priority.EMERG)
+        ev for ev in journal_events if ev.priority in (Priority.ERR, Priority.CRIT, Priority.ALERT, Priority.EMERG)
     ]
 
     if len(error_events) < threshold:
@@ -321,22 +341,24 @@ def detect_error_bursts(
     for i in range(len(error_events) - threshold + 1):
         window = error_events[i + threshold - 1].timestamp - error_events[i].timestamp
         if window <= timedelta(minutes=window_minutes):
-            units = Counter(ev.unit for ev in error_events[i:i + threshold] if ev.unit)
+            units = Counter(ev.unit for ev in error_events[i : i + threshold] if ev.unit)
             top_units = units.most_common(3)
-            return [Finding(
-                title="Error burst detected",
-                severity=Severity.WARNING,
-                summary=f"{threshold}+ errors in {window_minutes} minutes",
-                evidence=[
-                    f"Window: {error_events[i].timestamp} to {error_events[i + threshold - 1].timestamp}",
-                    *[f"{u}: {c} errors" for u, c in top_units],
-                ],
-                affected_components=[u for u, _ in top_units],
-                confidence=0.7,
-                pattern="error-burst",
-                recommended_commands=["journalctl -p err --since '{}'".format(
-                    error_events[i].timestamp.strftime('%Y-%m-%d %H:%M:%S')
-                )],
-            )]
+            return [
+                Finding(
+                    title="Error burst detected",
+                    severity=Severity.WARNING,
+                    summary=f"{threshold}+ errors in {window_minutes} minutes",
+                    evidence=[
+                        f"Window: {error_events[i].timestamp} to {error_events[i + threshold - 1].timestamp}",
+                        *[f"{u}: {c} errors" for u, c in top_units],
+                    ],
+                    affected_components=[u for u, _ in top_units],
+                    confidence=0.7,
+                    pattern="error-burst",
+                    recommended_commands=[
+                        "journalctl -p err --since '{}'".format(error_events[i].timestamp.strftime("%Y-%m-%d %H:%M:%S"))
+                    ],
+                )
+            ]
 
     return []

@@ -126,22 +126,32 @@ def _get_filesystems() -> list[FilesystemUsage]:
             if len(parts) < 6:
                 continue
             try:
-                filesystems.append(FilesystemUsage(
-                    device=parts[0],
-                    total_kb=int(parts[1]),
-                    used_kb=int(parts[2]),
-                    available_kb=int(parts[3]),
-                    use_percent=float(parts[4].rstrip("%")),
-                    mountpoint=" ".join(parts[5:]),
-                ))
+                filesystems.append(
+                    FilesystemUsage(
+                        device=parts[0],
+                        total_kb=int(parts[1]),
+                        used_kb=int(parts[2]),
+                        available_kb=int(parts[3]),
+                        use_percent=float(parts[4].rstrip("%")),
+                        mountpoint=" ".join(parts[5:]),
+                    )
+                )
             except (ValueError, IndexError):
                 continue
 
         return filesystems
 
-    result = run_cmd(["df", "--output=source,target,size,used,avail,pcent", "-k",
-                      "--exclude-type=tmpfs", "--exclude-type=devtmpfs",
-                      "--exclude-type=squashfs", "--exclude-type=overlay"])
+    result = run_cmd(
+        [
+            "df",
+            "--output=source,target,size,used,avail,pcent",
+            "-k",
+            "--exclude-type=tmpfs",
+            "--exclude-type=devtmpfs",
+            "--exclude-type=squashfs",
+            "--exclude-type=overlay",
+        ]
+    )
     if result.returncode != 0:
         return []
 
@@ -152,14 +162,16 @@ def _get_filesystems() -> list[FilesystemUsage]:
             continue
         try:
             pct = parts[5].rstrip("%")
-            filesystems.append(FilesystemUsage(
-                device=parts[0],
-                mountpoint=parts[1],
-                total_kb=int(parts[2]),
-                used_kb=int(parts[3]),
-                available_kb=int(parts[4]),
-                use_percent=float(pct),
-            ))
+            filesystems.append(
+                FilesystemUsage(
+                    device=parts[0],
+                    mountpoint=parts[1],
+                    total_kb=int(parts[2]),
+                    used_kb=int(parts[3]),
+                    available_kb=int(parts[4]),
+                    use_percent=float(pct),
+                )
+            )
         except (ValueError, IndexError):
             continue
 
@@ -183,12 +195,15 @@ def _parse_macos_vm_stat(output: str, total_bytes: int) -> dict[str, int]:
             continue
         page_counts[key.strip().lower()] = int(match.group(1))
 
-    available_pages = sum(page_counts.get(name, 0) for name in (
-        "pages free",
-        "pages inactive",
-        "pages speculative",
-        "pages purgeable",
-    ))
+    available_pages = sum(
+        page_counts.get(name, 0)
+        for name in (
+            "pages free",
+            "pages inactive",
+            "pages speculative",
+            "pages purgeable",
+        )
+    )
     total_kb = total_bytes // 1024
     available_kb = min(total_kb, (available_pages * page_size) // 1024)
     used_kb = max(total_kb - available_kb, 0)

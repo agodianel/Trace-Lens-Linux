@@ -30,8 +30,16 @@ class JournalEvent(BaseModel):
     syslog_identifier: str = ""
 
     def severity_rank(self) -> int:
-        order = [Priority.EMERG, Priority.ALERT, Priority.CRIT, Priority.ERR,
-                 Priority.WARNING, Priority.NOTICE, Priority.INFO, Priority.DEBUG]
+        order = [
+            Priority.EMERG,
+            Priority.ALERT,
+            Priority.CRIT,
+            Priority.ERR,
+            Priority.WARNING,
+            Priority.NOTICE,
+            Priority.INFO,
+            Priority.DEBUG,
+        ]
         try:
             return order.index(self.priority)
         except ValueError:

@@ -24,6 +24,7 @@ def load_settings() -> Settings:
     if config_file.exists():
         try:
             import tomllib
+
             with open(config_file, "rb") as f:
                 data = tomllib.load(f)
             return Settings(**data, storage_path=storage)

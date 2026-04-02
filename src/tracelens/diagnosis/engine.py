@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from tracelens.diagnosis.rules import run_all_rules
+from tracelens.diagnosis.severity import compute_overall_severity
 from tracelens.schemas.events import (
     JournalEvent,
     KernelEvent,
@@ -12,8 +14,6 @@ from tracelens.schemas.events import (
     ServiceUnit,
 )
 from tracelens.schemas.findings import DiagnosisResult
-from tracelens.diagnosis.rules import run_all_rules
-from tracelens.diagnosis.severity import compute_overall_severity
 
 
 def diagnose_live(
@@ -21,12 +21,12 @@ def diagnose_live(
     boot: str | None = None,
     unit: str | None = None,
 ) -> DiagnosisResult:
-    from tracelens.collectors.journal import collect_journal
+
     from tracelens.collectors.dmesg import collect_dmesg
-    from tracelens.collectors.systemd_units import collect_units, collect_failed_units
+    from tracelens.collectors.journal import collect_journal
     from tracelens.collectors.resources import collect_resources
+    from tracelens.collectors.systemd_units import collect_failed_units, collect_units
     from tracelens.utils.time import parse_since
-    from datetime import datetime
 
     since_dt = parse_since(since) if since else None
 
@@ -36,7 +36,6 @@ def diagnose_live(
     failed = collect_failed_units()
 
     # Merge failed into services
-    failed_names = {s.name for s in failed}
     for f in failed:
         if f.name not in {s.name for s in services}:
             services.append(f)

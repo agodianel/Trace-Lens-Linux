@@ -8,8 +8,8 @@ from datetime import datetime
 from pathlib import Path
 
 from tracelens.schemas.events import JournalEvent, Priority
-from tracelens.utils.subprocess import run_cmd
 from tracelens.utils.platform import supports_macos_unified_log, supports_systemd
+from tracelens.utils.subprocess import run_cmd
 
 _PRIORITY_MAP = {
     "0": Priority.EMERG,
@@ -121,16 +121,18 @@ def collect_journal(
         pri_str = str(entry.get("PRIORITY", "6"))
         pri = _PRIORITY_MAP.get(pri_str, Priority.INFO)
 
-        events.append(JournalEvent(
-            timestamp=ts,
-            priority=pri,
-            unit=entry.get("_SYSTEMD_UNIT", ""),
-            message=entry.get("MESSAGE", ""),
-            boot_id=entry.get("_BOOT_ID", ""),
-            pid=int(entry["_PID"]) if "_PID" in entry else None,
-            hostname=entry.get("_HOSTNAME", ""),
-            syslog_identifier=entry.get("SYSLOG_IDENTIFIER", ""),
-        ))
+        events.append(
+            JournalEvent(
+                timestamp=ts,
+                priority=pri,
+                unit=entry.get("_SYSTEMD_UNIT", ""),
+                message=entry.get("MESSAGE", ""),
+                boot_id=entry.get("_BOOT_ID", ""),
+                pid=int(entry["_PID"]) if "_PID" in entry else None,
+                hostname=entry.get("_HOSTNAME", ""),
+                syslog_identifier=entry.get("SYSLOG_IDENTIFIER", ""),
+            )
+        )
 
     return events
 
@@ -138,6 +140,7 @@ def collect_journal(
 def collect_recent_errors(hours: int = 1) -> list[JournalEvent]:
     since = datetime.now().replace(microsecond=0)
     from datetime import timedelta
+
     since = since - timedelta(hours=hours)
     return collect_journal(since=since, priority="err")
 
@@ -179,7 +182,8 @@ def _collect_macos_unified_log(
     if unit:
         unit_lower = unit.lower()
         events = [
-            event for event in events
+            event
+            for event in events
             if unit_lower in event.syslog_identifier.lower() or unit_lower in event.message.lower()
         ]
     if priority:

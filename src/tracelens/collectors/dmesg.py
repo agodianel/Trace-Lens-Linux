@@ -11,8 +11,14 @@ from tracelens.utils.subprocess import run_cmd
 
 _DMESG_LINE = re.compile(r"^\[\s*([\d.]+)\]\s*(.*)")
 _LEVEL_TAGS = {
-    "emerg": "emerg", "alert": "alert", "crit": "crit", "err": "err",
-    "warn": "warning", "notice": "notice", "info": "info", "debug": "debug",
+    "emerg": "emerg",
+    "alert": "alert",
+    "crit": "crit",
+    "err": "err",
+    "warn": "warning",
+    "notice": "notice",
+    "info": "info",
+    "debug": "debug",
 }
 
 _OOM_PATTERNS = [
@@ -77,12 +83,14 @@ def _parse_dmesg(output: str) -> list[KernelEvent]:
             msg = m.group(2)
 
         level = _guess_level(msg)
-        events.append(KernelEvent(
-            timestamp=ts,
-            level=level,
-            message=msg,
-            raw=line,
-        ))
+        events.append(
+            KernelEvent(
+                timestamp=ts,
+                level=level,
+                message=msg,
+                raw=line,
+            )
+        )
 
     return events
 

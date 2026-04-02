@@ -1,13 +1,11 @@
 """Tests for report generators."""
 
-from datetime import datetime
-
-from tracelens.schemas.case import CaseMetadata
-from tracelens.schemas.findings import DiagnosisResult, Finding, Severity
-from tracelens.reports.markdown import generate_markdown
 from tracelens.reports.html import generate_html
 from tracelens.reports.json_report import generate_json
+from tracelens.reports.markdown import generate_markdown
 from tracelens.reports.text import generate_text
+from tracelens.schemas.case import CaseMetadata
+from tracelens.schemas.findings import DiagnosisResult, Finding, Severity
 
 
 def _make_case() -> tuple[CaseMetadata, DiagnosisResult]:
@@ -64,6 +62,7 @@ class TestHTMLReport:
 class TestJSONReport:
     def test_generates_valid_json(self):
         import json
+
         meta, result = _make_case()
         content = generate_json(meta, result)
         data = json.loads(content)

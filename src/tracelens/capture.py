@@ -6,7 +6,12 @@ from datetime import datetime
 
 from rich.console import Console
 
-from tracelens.collectors.boot import get_current_boot_id, get_distro, get_hostname, get_kernel_version
+from tracelens.collectors.boot import (
+    get_current_boot_id,
+    get_distro,
+    get_hostname,
+    get_kernel_version,
+)
 from tracelens.collectors.dmesg import collect_dmesg
 from tracelens.collectors.journal import collect_journal
 from tracelens.collectors.packages import collect_package_history
@@ -81,7 +86,6 @@ def run_capture(
         services = collect_units()
         failed = collect_failed_units()
         # Merge failed
-        failed_names = {f.name for f in failed}
         for f in failed:
             if f.name not in {s.name for s in services}:
                 services.append(f)

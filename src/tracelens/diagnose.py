@@ -2,11 +2,8 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from rich.console import Console
 from rich.panel import Panel
-from rich.table import Table
 
 from tracelens.diagnosis.engine import diagnose_case, diagnose_live
 from tracelens.diagnosis.severity import severity_emoji
@@ -78,8 +75,10 @@ def _render_diagnosis(result: DiagnosisResult) -> None:
     else:
         lines.append("[green]No significant issues detected.[/green]")
 
-    console.print(Panel(
-        "\n".join(lines),
-        title="Diagnosis",
-        border_style=color,
-    ))
+    console.print(
+        Panel(
+            "\n".join(lines),
+            title="Diagnosis",
+            border_style=color,
+        )
+    )

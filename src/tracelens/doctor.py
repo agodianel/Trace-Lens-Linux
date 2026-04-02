@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
-import os
 import sys
-from pathlib import Path
 
 from rich.console import Console
 from rich.panel import Panel
 
 from tracelens.config import get_storage_path, load_settings
-from tracelens.utils.platform import detect_init_system, detect_package_manager, get_distro_name, get_os_family
+from tracelens.utils.platform import (
+    detect_init_system,
+    detect_package_manager,
+    get_distro_name,
+    get_os_family,
+)
 from tracelens.utils.subprocess import cmd_available
 
 console = Console()
@@ -25,58 +28,74 @@ def run_doctor() -> bool:
 
     # Python version
     py_ok = sys.version_info >= (3, 11)
-    checks.append((
-        f"Python {sys.version_info.major}.{sys.version_info.minor}",
-        py_ok,
-        "Python 3.11+ required" if not py_ok else "",
-    ))
+    checks.append(
+        (
+            f"Python {sys.version_info.major}.{sys.version_info.minor}",
+            py_ok,
+            "Python 3.11+ required" if not py_ok else "",
+        )
+    )
 
-    checks.append((
-        f"OS detected ({system_name})",
-        True,
-        "",
-    ))
+    checks.append(
+        (
+            f"OS detected ({system_name})",
+            True,
+            "",
+        )
+    )
 
-    checks.append((
-        f"Service manager detected ({init_system})",
-        True,
-        "",
-    ))
+    checks.append(
+        (
+            f"Service manager detected ({init_system})",
+            True,
+            "",
+        )
+    )
 
-    checks.append((
-        f"Package manager detected ({package_manager})",
-        package_manager != "unknown",
-        "No supported package manager detected — package history unavailable (optional)",
-    ))
+    checks.append(
+        (
+            f"Package manager detected ({package_manager})",
+            package_manager != "unknown",
+            "No supported package manager detected — package history unavailable (optional)",
+        )
+    )
 
     if os_family == "macos":
         log_ok = cmd_available("log")
-        checks.append((
-            "Unified log accessible",
-            log_ok,
-            "log command not found — macOS log collection unavailable",
-        ))
+        checks.append(
+            (
+                "Unified log accessible",
+                log_ok,
+                "log command not found — macOS log collection unavailable",
+            )
+        )
 
         launchd_ok = cmd_available("launchctl")
-        checks.append((
-            "launchctl accessible",
-            launchd_ok,
-            "launchctl not found — service analysis unavailable",
-        ))
+        checks.append(
+            (
+                "launchctl accessible",
+                launchd_ok,
+                "launchctl not found — service analysis unavailable",
+            )
+        )
     else:
         j_ok = cmd_available("journalctl")
-        checks.append((
-            "journalctl accessible",
-            j_ok,
-            "journalctl not found — falling back to /var/log/syslog or /var/log/messages when available",
-        ))
+        checks.append(
+            (
+                "journalctl accessible",
+                j_ok,
+                "journalctl not found — falling back to /var/log/syslog or /var/log/messages when available",
+            )
+        )
 
         s_ok = cmd_available("systemctl")
-        checks.append((
-            "systemctl accessible",
-            s_ok,
-            "systemctl not found — service and boot-history analysis will be limited",
-        ))
+        checks.append(
+            (
+                "systemctl accessible",
+                s_ok,
+                "systemctl not found — service and boot-history analysis will be limited",
+            )
+        )
 
     # dmesg
     d_ok = cmd_available("dmesg")
@@ -101,11 +120,13 @@ def run_doctor() -> bool:
         import plotly  # noqa: F401
     except ImportError:
         dash_ok = False
-    checks.append((
-        "Dashboard dependencies (dash, plotly)",
-        dash_ok,
-        "Install with: uv sync --extra dev",
-    ))
+    checks.append(
+        (
+            "Dashboard dependencies (dash, plotly)",
+            dash_ok,
+            "Install with: uv sync --extra dev",
+        )
+    )
 
     # Service mode
     settings = load_settings()
@@ -123,7 +144,7 @@ def run_doctor() -> bool:
     for label, ok, note in checks:
         if ok:
             lines.append(f"[green]✓[/green] {label}")
-        elif note and ("optional" in note.lower() or "not installed" in note.lower() or "not configured" in note.lower()):
+        elif note and any(kw in note.lower() for kw in ("optional", "not installed", "not configured")):
             lines.append(f"[dim]✗ {label}: {note}[/dim]")
         else:
             lines.append(f"[red]✗[/red] {label}")
@@ -143,6 +164,7 @@ def run_doctor() -> bool:
 
 def _check_service() -> str | None:
     from tracelens.utils.subprocess import run_cmd
+
     if not cmd_available("systemctl"):
         return "unsupported on non-systemd systems (optional)"
     result = run_cmd(["systemctl", "is-active", "tracelens.service"])

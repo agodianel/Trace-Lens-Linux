@@ -9,7 +9,6 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from tracelens.schemas.case import CaseMetadata
 from tracelens.schemas.findings import DiagnosisResult
 from tracelens.storage import load_case_findings, load_case_metadata, resolve_case
 

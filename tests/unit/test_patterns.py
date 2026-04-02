@@ -2,22 +2,21 @@
 
 from datetime import datetime, timedelta
 
+from tracelens.diagnosis.patterns import (
+    detect_auth_failures,
+    detect_disk_pressure,
+    detect_kernel_warnings,
+    detect_memory_pressure,
+    detect_oom_events,
+    detect_restart_loops,
+)
 from tracelens.schemas.events import (
+    FilesystemUsage,
     JournalEvent,
     KernelEvent,
     Priority,
     ResourceSnapshot,
-    FilesystemUsage,
     ServiceUnit,
-)
-from tracelens.diagnosis.patterns import (
-    detect_restart_loops,
-    detect_oom_events,
-    detect_disk_pressure,
-    detect_memory_pressure,
-    detect_kernel_warnings,
-    detect_high_load,
-    detect_auth_failures,
 )
 
 
@@ -75,8 +74,14 @@ class TestDiskPressure:
         res = ResourceSnapshot(
             timestamp=datetime.now(),
             filesystems=[
-                FilesystemUsage(device="/dev/sda1", mountpoint="/", total_kb=100000, used_kb=96000,
-                                available_kb=4000, use_percent=96.0),
+                FilesystemUsage(
+                    device="/dev/sda1",
+                    mountpoint="/",
+                    total_kb=100000,
+                    used_kb=96000,
+                    available_kb=4000,
+                    use_percent=96.0,
+                ),
             ],
         )
         findings = detect_disk_pressure(res)
@@ -87,8 +92,14 @@ class TestDiskPressure:
         res = ResourceSnapshot(
             timestamp=datetime.now(),
             filesystems=[
-                FilesystemUsage(device="/dev/sda1", mountpoint="/", total_kb=100000, used_kb=88000,
-                                available_kb=12000, use_percent=88.0),
+                FilesystemUsage(
+                    device="/dev/sda1",
+                    mountpoint="/",
+                    total_kb=100000,
+                    used_kb=88000,
+                    available_kb=12000,
+                    use_percent=88.0,
+                ),
             ],
         )
         findings = detect_disk_pressure(res)
@@ -99,8 +110,14 @@ class TestDiskPressure:
         res = ResourceSnapshot(
             timestamp=datetime.now(),
             filesystems=[
-                FilesystemUsage(device="/dev/sda1", mountpoint="/", total_kb=100000, used_kb=50000,
-                                available_kb=50000, use_percent=50.0),
+                FilesystemUsage(
+                    device="/dev/sda1",
+                    mountpoint="/",
+                    total_kb=100000,
+                    used_kb=50000,
+                    available_kb=50000,
+                    use_percent=50.0,
+                ),
             ],
         )
         findings = detect_disk_pressure(res)
@@ -149,8 +166,7 @@ class TestAuthFailures:
     def test_detects_auth_failures(self):
         now = datetime.now()
         events = [
-            _make_journal("sshd.service", "Failed password for root", now - timedelta(minutes=i))
-            for i in range(10)
+            _make_journal("sshd.service", "Failed password for root", now - timedelta(minutes=i)) for i in range(10)
         ]
         findings = detect_auth_failures(events)
         assert len(findings) == 1
@@ -159,8 +175,7 @@ class TestAuthFailures:
     def test_few_auth_failures_ignored(self):
         now = datetime.now()
         events = [
-            _make_journal("sshd.service", "Failed password for root", now - timedelta(minutes=i))
-            for i in range(3)
+            _make_journal("sshd.service", "Failed password for root", now - timedelta(minutes=i)) for i in range(3)
         ]
         findings = detect_auth_failures(events)
         assert len(findings) == 0

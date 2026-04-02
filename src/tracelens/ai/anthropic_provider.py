@@ -16,6 +16,7 @@ class AnthropicProvider(AIProvider):
         if self._client is None:
             try:
                 import anthropic
+
                 api_key = os.environ.get("ANTHROPIC_API_KEY")
                 if not api_key:
                     return None
@@ -32,10 +33,7 @@ class AnthropicProvider(AIProvider):
         if not client:
             return ""
 
-        findings_text = "\n".join(
-            f"- [{f.severity.value}] {f.title}: {f.summary}"
-            for f in result.findings
-        )
+        findings_text = "\n".join(f"- [{f.severity.value}] {f.title}: {f.summary}" for f in result.findings)
 
         prompt = f"""Summarize this Linux system incident in 2-3 paragraphs for a technical user.
 Be specific about what happened and what the likely causes are.
@@ -43,7 +41,7 @@ Be specific about what happened and what the likely causes are.
 Findings:
 {findings_text}
 
-{f'Additional context: {context}' if context else ''}
+{f"Additional context: {context}" if context else ""}
 
 Provide a clear, actionable summary. Do not speculate beyond the evidence."""
 
@@ -89,9 +87,7 @@ Findings:
         if not client:
             return []
 
-        findings_text = "\n".join(
-            f"- {f.title}: {f.summary}" for f in result.findings
-        )
+        findings_text = "\n".join(f"- {f.title}: {f.summary}" for f in result.findings)
 
         prompt = f"""Given these Linux diagnostic findings, suggest 3-5 specific next diagnostic commands or actions.
 Return each as a single line.

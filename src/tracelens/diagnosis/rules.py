@@ -2,14 +2,6 @@
 
 from __future__ import annotations
 
-from tracelens.schemas.events import (
-    JournalEvent,
-    KernelEvent,
-    ResourceSnapshot,
-    ServiceUnit,
-)
-from tracelens.schemas.findings import Finding
-
 from tracelens.diagnosis.patterns import (
     detect_auth_failures,
     detect_disk_pressure,
@@ -20,6 +12,13 @@ from tracelens.diagnosis.patterns import (
     detect_oom_events,
     detect_restart_loops,
 )
+from tracelens.schemas.events import (
+    JournalEvent,
+    KernelEvent,
+    ResourceSnapshot,
+    ServiceUnit,
+)
+from tracelens.schemas.findings import Finding
 
 
 def run_all_rules(

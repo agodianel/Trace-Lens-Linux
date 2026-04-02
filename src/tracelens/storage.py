@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from tracelens.config import load_settings, ensure_dirs
+from tracelens.config import ensure_dirs, load_settings
 from tracelens.schemas.case import CaseMetadata, CaseSummary
 from tracelens.schemas.findings import DiagnosisResult
 
@@ -97,15 +97,17 @@ def list_cases() -> list[CaseSummary]:
                 diag = DiagnosisResult.model_validate_json(findings_file.read_text())
                 finding_count = len(diag.findings)
                 max_sev = diag.max_severity().value
-            summaries.append(CaseSummary(
-                case_id=meta.case_id,
-                created_at=meta.created_at,
-                path=str(case_dir),
-                hostname=meta.hostname,
-                tags=meta.tags,
-                finding_count=finding_count,
-                max_severity=max_sev,
-            ))
+            summaries.append(
+                CaseSummary(
+                    case_id=meta.case_id,
+                    created_at=meta.created_at,
+                    path=str(case_dir),
+                    hostname=meta.hostname,
+                    tags=meta.tags,
+                    finding_count=finding_count,
+                    max_severity=max_sev,
+                )
+            )
         except Exception:
             continue
     return summaries

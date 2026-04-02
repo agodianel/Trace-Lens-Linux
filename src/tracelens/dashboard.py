@@ -24,10 +24,12 @@ def run_dashboard(
 
     if open_browser:
         import threading
+
         threading.Timer(1.5, open_dashboard, args=[h, p]).start()
 
     try:
         from ui.app import create_app
+
         app = create_app()
         app.run(host=h, port=p, debug=False)
     except ImportError:

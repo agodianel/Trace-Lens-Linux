@@ -66,13 +66,15 @@ def _collect_pacman(limit: int) -> list[PackageChange]:
         elif action == "removed":
             old_ver = version_info
 
-        changes.append(PackageChange(
-            timestamp=ts,
-            action=action,
-            package=package,
-            old_version=old_ver,
-            new_version=new_ver,
-        ))
+        changes.append(
+            PackageChange(
+                timestamp=ts,
+                action=action,
+                package=package,
+                old_version=old_ver,
+                new_version=new_ver,
+            )
+        )
         if len(changes) >= limit:
             break
 
@@ -110,11 +112,13 @@ def _collect_apt(limit: int) -> list[PackageChange]:
                 pkg_entry = pkg_entry.strip().rstrip(")")
                 pkg_name = pkg_entry.split("(")[0].strip().split(":")[0]
                 if pkg_name:
-                    changes.append(PackageChange(
-                        timestamp=current_ts,
-                        action=action,
-                        package=pkg_name,
-                    ))
+                    changes.append(
+                        PackageChange(
+                            timestamp=current_ts,
+                            action=action,
+                            package=pkg_name,
+                        )
+                    )
                     if len(changes) >= limit:
                         return changes
 
@@ -160,13 +164,15 @@ def _collect_zypper(limit: int) -> list[PackageChange]:
             "install": "installed",
             "remove": "removed",
         }.get(action, action)
-        changes.append(PackageChange(
-            timestamp=ts,
-            action=normalized_action,
-            package=package,
-            new_version=version if normalized_action == "installed" else "",
-            old_version=version if normalized_action == "removed" else "",
-        ))
+        changes.append(
+            PackageChange(
+                timestamp=ts,
+                action=normalized_action,
+                package=package,
+                new_version=version if normalized_action == "installed" else "",
+                old_version=version if normalized_action == "removed" else "",
+            )
+        )
         if len(changes) >= limit:
             break
 
@@ -184,12 +190,14 @@ def _collect_homebrew(limit: int) -> list[PackageChange]:
         parts = line.split()
         if len(parts) < 2:
             continue
-        changes.append(PackageChange(
-            timestamp=timestamp,
-            action="installed",
-            package=parts[0],
-            new_version=" ".join(parts[1:]),
-        ))
+        changes.append(
+            PackageChange(
+                timestamp=timestamp,
+                action="installed",
+                package=parts[0],
+                new_version=" ".join(parts[1:]),
+            )
+        )
     return changes
 
 
@@ -208,12 +216,14 @@ def _collect_macports(limit: int) -> list[PackageChange]:
             continue
         package = parts[0]
         version = parts[1].lstrip("@")
-        changes.append(PackageChange(
-            timestamp=timestamp,
-            action="installed",
-            package=package,
-            new_version=version,
-        ))
+        changes.append(
+            PackageChange(
+                timestamp=timestamp,
+                action="installed",
+                package=package,
+                new_version=version,
+            )
+        )
         if len(changes) >= limit:
             break
     return changes

@@ -17,8 +17,11 @@ def collect_units(include_inactive: bool = False) -> list[ServiceUnit]:
         return []
 
     args = [
-        "systemctl", "list-units", "--type=service",
-        "--output=json", "--no-pager",
+        "systemctl",
+        "list-units",
+        "--type=service",
+        "--output=json",
+        "--no-pager",
     ]
     if include_inactive:
         args.append("--all")
@@ -37,13 +40,15 @@ def collect_units(include_inactive: bool = False) -> list[ServiceUnit]:
         name = entry.get("unit", "")
         if not name:
             continue
-        units.append(ServiceUnit(
-            name=name,
-            load_state=entry.get("load", ""),
-            active_state=entry.get("active", ""),
-            sub_state=entry.get("sub", ""),
-            description=entry.get("description", ""),
-        ))
+        units.append(
+            ServiceUnit(
+                name=name,
+                load_state=entry.get("load", ""),
+                active_state=entry.get("active", ""),
+                sub_state=entry.get("sub", ""),
+                description=entry.get("description", ""),
+            )
+        )
 
     return units
 
@@ -64,13 +69,15 @@ def _collect_units_fallback(include_inactive: bool) -> list[ServiceUnit]:
         name = parts[0]
         if not name.endswith(".service"):
             continue
-        units.append(ServiceUnit(
-            name=name,
-            load_state=parts[1] if len(parts) > 1 else "",
-            active_state=parts[2] if len(parts) > 2 else "",
-            sub_state=parts[3] if len(parts) > 3 else "",
-            description=parts[4] if len(parts) > 4 else "",
-        ))
+        units.append(
+            ServiceUnit(
+                name=name,
+                load_state=parts[1] if len(parts) > 1 else "",
+                active_state=parts[2] if len(parts) > 2 else "",
+                sub_state=parts[3] if len(parts) > 3 else "",
+                description=parts[4] if len(parts) > 4 else "",
+            )
+        )
 
     return units
 
@@ -82,8 +89,7 @@ def collect_failed_units() -> list[ServiceUnit]:
     if not supports_systemd():
         return []
 
-    result = run_cmd(["systemctl", "list-units", "--failed", "--type=service",
-                      "--no-pager", "--plain"])
+    result = run_cmd(["systemctl", "list-units", "--failed", "--type=service", "--no-pager", "--plain"])
     if result.returncode != 0:
         return []
 
@@ -95,13 +101,15 @@ def collect_failed_units() -> list[ServiceUnit]:
         name = parts[0]
         if not name.endswith(".service"):
             continue
-        units.append(ServiceUnit(
-            name=name,
-            load_state=parts[1] if len(parts) > 1 else "",
-            active_state="failed",
-            sub_state=parts[3] if len(parts) > 3 else "failed",
-            description=parts[4] if len(parts) > 4 else "",
-        ))
+        units.append(
+            ServiceUnit(
+                name=name,
+                load_state=parts[1] if len(parts) > 1 else "",
+                active_state="failed",
+                sub_state=parts[3] if len(parts) > 3 else "failed",
+                description=parts[4] if len(parts) > 4 else "",
+            )
+        )
 
     return units
 
@@ -109,20 +117,20 @@ def collect_failed_units() -> list[ServiceUnit]:
 def get_unit_logs(unit_name: str, lines: int = 50) -> list[str]:
     if supports_launchd() and supports_macos_unified_log():
         predicate_value = unit_name.replace('"', '\\"')
-        predicate = (
-            f'process CONTAINS[c] "{predicate_value}" '
-            f'OR eventMessage CONTAINS[c] "{predicate_value}"'
+        predicate = f'process CONTAINS[c] "{predicate_value}" OR eventMessage CONTAINS[c] "{predicate_value}"'
+        result = run_cmd(
+            [
+                "log",
+                "show",
+                "--style",
+                "syslog",
+                "--last",
+                "1h",
+                "--predicate",
+                predicate,
+            ],
+            timeout=30,
         )
-        result = run_cmd([
-            "log",
-            "show",
-            "--style",
-            "syslog",
-            "--last",
-            "1h",
-            "--predicate",
-            predicate,
-        ], timeout=30)
         if result.returncode != 0:
             return []
         return result.stdout.strip().splitlines()[-lines:]
@@ -130,8 +138,7 @@ def get_unit_logs(unit_name: str, lines: int = 50) -> list[str]:
     if not supports_systemd():
         return []
 
-    result = run_cmd(["journalctl", "-u", unit_name, "--no-pager",
-                      f"--lines={lines}", "--output=short-iso"])
+    result = run_cmd(["journalctl", "-u", unit_name, "--no-pager", f"--lines={lines}", "--output=short-iso"])
     if result.returncode != 0:
         return []
     return result.stdout.strip().splitlines()
@@ -148,8 +155,9 @@ def collect_unit_details(unit_name: str) -> ServiceUnit | None:
     if not supports_systemd():
         return None
 
-    result = run_cmd(["systemctl", "show", unit_name,
-                      "--property=LoadState,ActiveState,SubState,Description,FragmentPath"])
+    result = run_cmd(
+        ["systemctl", "show", unit_name, "--property=LoadState,ActiveState,SubState,Description,FragmentPath"]
+    )
     if result.returncode != 0:
         return None
 
@@ -202,12 +210,14 @@ def _parse_launchctl_list(output: str, include_inactive: bool) -> list[ServiceUn
         if not include_inactive and active_state == "inactive":
             continue
 
-        units.append(ServiceUnit(
-            name=label,
-            load_state="loaded",
-            active_state=active_state,
-            sub_state=sub_state,
-            description=label,
-        ))
+        units.append(
+            ServiceUnit(
+                name=label,
+                load_state="loaded",
+                active_state=active_state,
+                sub_state=sub_state,
+                description=label,
+            )
+        )
 
     return units

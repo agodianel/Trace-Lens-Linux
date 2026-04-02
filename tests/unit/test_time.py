@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta
 
-from tracelens.utils.time import parse_since, format_duration
+from tracelens.utils.time import format_duration, parse_since
 
 
 class TestParseSince:

@@ -8,9 +8,7 @@ from tracelens.utils.subprocess import run_cmd
 
 def collect_top_processes(sort_by: str = "cpu", count: int = 15) -> list[ProcessInfo]:
     sort_key = "%cpu" if sort_by == "cpu" else "%mem"
-    result = run_cmd([
-        "ps", "aux", "--sort", f"-{sort_key}", "--no-headers"
-    ], timeout=10)
+    result = run_cmd(["ps", "aux", "--sort", f"-{sort_key}", "--no-headers"], timeout=10)
     if result.returncode != 0:
         return []
 
@@ -20,15 +18,17 @@ def collect_top_processes(sort_by: str = "cpu", count: int = 15) -> list[Process
         if len(parts) < 11:
             continue
         try:
-            procs.append(ProcessInfo(
-                pid=int(parts[1]),
-                user=parts[0],
-                cpu_percent=float(parts[2]),
-                mem_percent=float(parts[3]),
-                vsz_kb=int(parts[4]),
-                rss_kb=int(parts[5]),
-                command=parts[10],
-            ))
+            procs.append(
+                ProcessInfo(
+                    pid=int(parts[1]),
+                    user=parts[0],
+                    cpu_percent=float(parts[2]),
+                    mem_percent=float(parts[3]),
+                    vsz_kb=int(parts[4]),
+                    rss_kb=int(parts[5]),
+                    command=parts[10],
+                )
+            )
         except (ValueError, IndexError):
             continue
 
