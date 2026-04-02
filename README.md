@@ -79,13 +79,24 @@ TraceLens unifies the fragmented Linux debugging experience into one coherent wo
 # Install uv if needed
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Install TraceLens as a tool
-uv tool install tracelens
+# Clone the repo
+git clone https://github.com/agodianel/Trace-Lens-Linux.git
+cd Trace-Lens-Linux
 
-# From source
-git clone https://github.com/yourusername/tracelens-linux.git
-cd tracelens-linux
+# Install dependencies
 uv sync --extra dev
+
+# Run TraceLens (from inside the repo)
+uv run tracelens doctor
+```
+
+All `tracelens` commands are run via `uv run tracelens ...` from the project directory.
+
+To install it globally so `tracelens` works from anywhere:
+
+```bash
+# Install as a global tool from the local source
+uv tool install -e /path/to/Trace-Lens-Linux
 ```
 
 Linux gets the most complete support today, especially on systemd-based distributions. macOS is supported automatically with unified logs, launchd service discovery, Homebrew package detection, and native storage paths. Background service mode remains systemd-only.
@@ -93,7 +104,7 @@ Linux gets the most complete support today, especially on systemd-based distribu
 ### Check your environment
 
 ```bash
-tracelens doctor
+uv run tracelens doctor
 ```
 
 ```
@@ -113,29 +124,29 @@ tracelens doctor
 
 ```bash
 # Capture current state
-tracelens capture
+uv run tracelens capture
 
 # Capture last hour
-tracelens capture --since "1 hour ago"
+uv run tracelens capture --since "1 hour ago"
 
 # Capture specific boot
-tracelens capture --boot previous
+uv run tracelens capture --boot previous
 
 # Capture specific service
-tracelens capture --unit docker.service
+uv run tracelens capture --unit docker.service
 ```
 
 ### Diagnose issues
 
 ```bash
 # Diagnose current system
-tracelens diagnose
+uv run tracelens diagnose
 
 # Diagnose a captured case
-tracelens diagnose latest
+uv run tracelens diagnose latest
 
 # Diagnose previous boot
-tracelens diagnose --boot previous
+uv run tracelens diagnose --boot previous
 ```
 
 ```
@@ -165,15 +176,15 @@ tracelens diagnose --boot previous
 ### Generate a report
 
 ```bash
-tracelens report latest --format md
-tracelens report latest --format html
-tracelens report latest --format json
+uv run tracelens report latest --format md
+uv run tracelens report latest --format html
+uv run tracelens report latest --format json
 ```
 
 ### Open the dashboard
 
 ```bash
-tracelens ui --open
+uv run tracelens ui --open
 ```
 
 Opens a local browser dashboard with:
@@ -188,8 +199,8 @@ Opens a local browser dashboard with:
 ### Compare system states
 
 ```bash
-tracelens diff case-2026-04-01_001 case-2026-04-02_001
-tracelens diff --boot previous --boot current
+uv run tracelens diff case-2026-04-01_001 case-2026-04-02_001
+uv run tracelens diff --boot previous --boot current
 ```
 
 ---
@@ -200,14 +211,14 @@ Enable TraceLens as a systemd service for continuous, lightweight evidence captu
 
 ```bash
 # Install and enable
-tracelens service install
-tracelens service enable
+uv run tracelens service install
+uv run tracelens service enable
 
 # Or manually
 sudo systemctl enable --now tracelens.service
 
 # Check status
-tracelens service status
+uv run tracelens service status
 ```
 
 The service runs with minimal overhead: periodic snapshots, failure detection, and rolling history — all stored locally.

@@ -51,10 +51,10 @@ dev = [
 tracelens = "tracelens.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/tracelens-linux"
-Documentation = "https://github.com/yourusername/tracelens-linux/tree/main/docs"
-Repository = "https://github.com/yourusername/tracelens-linux"
-Issues = "https://github.com/yourusername/tracelens-linux/issues"
+Homepage = "https://github.com/agodianel/Trace-Lens-Linux"
+Documentation = "https://github.com/agodianel/Trace-Lens-Linux/tree/main/docs"
+Repository = "https://github.com/agodianel/Trace-Lens-Linux"
+Issues = "https://github.com/agodianel/Trace-Lens-Linux/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tracelens"]
