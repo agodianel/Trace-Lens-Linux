@@ -1,0 +1,15 @@
+[Unit]
+Description=TraceLens Linux Diagnostics Service (User)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/tracelens service --run
+Restart=on-failure
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tracelens
+
+[Install]
+WantedBy=default.target

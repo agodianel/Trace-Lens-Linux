@@ -1,0 +1,25 @@
+# Maintainer: Your Name <your@email.com>
+pkgname=tracelens
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Local-first Linux diagnostics platform"
+arch=('any')
+url="https://github.com/yourusername/tracelens-linux"
+license=('MIT')
+depends=('python>=3.11' 'python-typer' 'python-rich' 'python-pydantic' 'python-dash' 'python-plotly')
+makedepends=('python-build' 'python-installer' 'python-hatchling')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "$pkgname-linux-$pkgver"
+    python -m build --wheel --no-isolation
+}
+
+package() {
+    cd "$pkgname-linux-$pkgver"
+    python -m installer --destdir="$pkgdir" dist/*.whl
+    install -Dm644 packaging/systemd/tracelens.service "$pkgdir/usr/lib/systemd/system/tracelens.service"
+    install -Dm644 packaging/systemd/tracelens-user.service "$pkgdir/usr/lib/systemd/user/tracelens.service"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

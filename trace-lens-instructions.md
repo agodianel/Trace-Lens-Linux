@@ -737,7 +737,7 @@ The dashboard should be understandable by someone who is technical but not a Lin
 
 Prepare the project to be installable through:
 
-- pip / pipx
+- uv
 - Git clone and local run
 - later AUR packaging for Arch Linux
 

@@ -1,8 +1,8 @@
-# TraceLens Linux
+# TraceLens
 
-**Understand what your Linux system is doing, why it failed, and what changed — from one tool.**
+**Understand what your system is doing, why it failed, and what changed — from one tool.**
 
-TraceLens is a local-first Linux diagnostics platform. It captures system evidence, diagnoses incidents, generates reports, and provides a browser dashboard — all without requiring any cloud service or AI API key.
+TraceLens is a local-first diagnostics platform for Linux and macOS. It captures system evidence, diagnoses incidents, generates reports, and provides a browser dashboard — all without requiring any cloud service or AI API key.
 
 ---
 
@@ -76,17 +76,19 @@ TraceLens unifies the fragmented Linux debugging experience into one coherent wo
 ### Install
 
 ```bash
-# With pipx (recommended)
-pipx install tracelens
+# Install uv if needed
+curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# With pip
-pip install tracelens
+# Install TraceLens as a tool
+uv tool install tracelens
 
 # From source
 git clone https://github.com/yourusername/tracelens-linux.git
 cd tracelens-linux
-pip install -e .
+uv sync --extra dev
 ```
+
+Linux gets the most complete support today, especially on systemd-based distributions. macOS is supported automatically with unified logs, launchd service discovery, Homebrew package detection, and native storage paths. Background service mode remains systemd-only.
 
 ### Check your environment
 

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 
 from tracelens.schemas.settings import AISettings, Settings
+from tracelens.utils.platform import get_default_storage_path
 
 _CONFIG_FILENAME = "settings.toml"
 
@@ -14,7 +15,7 @@ def get_storage_path() -> Path:
     env = os.environ.get("TRACELENS_DATA_DIR")
     if env:
         return Path(env)
-    return Path.home() / ".local" / "share" / "tracelens"
+    return get_default_storage_path()
 
 
 def load_settings() -> Settings:
