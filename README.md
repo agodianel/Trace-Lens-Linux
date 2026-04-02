@@ -260,13 +260,36 @@ Local Dash/Plotly web app with interactive charts, filterable logs, service heal
 
 TraceLens works completely offline with zero API keys. The diagnosis engine uses deterministic pattern matching and rules — not LLM prompts.
 
-AI support is **optional and additive**. If you configure an API key (Anthropic/Claude, OpenAI-compatible), TraceLens can:
+AI support is **optional and additive**. If you configure an API key, TraceLens can:
 - Summarize incidents in plain English
 - Suggest likely root causes
 - Generate improved report narratives
 - Cluster similar incidents
 
 AI never modifies raw evidence, never deletes data, and all AI outputs are clearly marked as advisory.
+
+### Activating AI (Optional)
+
+```bash
+# 1. Install the AI dependencies
+uv sync --extra ai
+
+# 2. Set your API key and provider
+export ANTHROPIC_API_KEY="sk-ant-your-key-here"
+export TRACELENS_AI_PROVIDER=anthropic
+
+# 3. Verify
+tracelens doctor
+# The AI line should show ✓ instead of "not configured"
+```
+
+To persist across sessions, add the exports to your shell config:
+
+```bash
+echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' >> ~/.bashrc
+echo 'export TRACELENS_AI_PROVIDER=anthropic' >> ~/.bashrc
+source ~/.bashrc
+```
 
 ---
 
