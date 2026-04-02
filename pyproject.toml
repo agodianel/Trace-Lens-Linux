@@ -1,0 +1,70 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tracelens"
+version = "0.1.0"
+description = "Local-first Linux diagnostics platform — capture evidence, diagnose incidents, visualize system behavior."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "TraceLens Contributors" },
+]
+keywords = ["linux", "diagnostics", "systemd", "incident", "monitoring", "sysadmin"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "dash>=2.14.0",
+    "plotly>=5.18.0",
+]
+
+[project.optional-dependencies]
+ai = [
+    "anthropic>=0.18.0",
+    "openai>=1.0.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+tracelens = "tracelens.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/tracelens-linux"
+Documentation = "https://github.com/yourusername/tracelens-linux/tree/main/docs"
+Repository = "https://github.com/yourusername/tracelens-linux"
+Issues = "https://github.com/yourusername/tracelens-linux/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tracelens"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
