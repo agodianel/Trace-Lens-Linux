@@ -5,7 +5,7 @@ from __future__ import annotations
 import dash
 from dash import Dash, dcc, html
 
-from tracelens.ui.pages import overview, timeline, services, logs, kernel, reports, diff, ai_insights
+from tracelens.ui.pages import ai_insights, diff, kernel, logs, overview, reports, services, timeline
 
 
 def create_app() -> Dash:

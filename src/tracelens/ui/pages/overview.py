@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-import dash
-from dash import html, dcc
 import plotly.graph_objects as go
+from dash import dcc, html
 
-from tracelens.storage import list_cases
-from tracelens.collectors.boot import get_hostname, get_kernel_version, get_distro
+from tracelens.collectors.boot import get_distro, get_hostname, get_kernel_version
 from tracelens.collectors.resources import collect_resources
 from tracelens.collectors.systemd_units import collect_failed_units
+from tracelens.storage import list_cases
 
 
 def layout():

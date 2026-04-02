@@ -30,6 +30,8 @@ class DiagnosisResult(BaseModel):
     overall_severity: Severity = Severity.OK
     summary: str = ""
     ai_summary: str | None = None
+    ai_root_causes: list[str] = Field(default_factory=list)
+    ai_next_steps: list[str] = Field(default_factory=list)
 
     def max_severity(self) -> Severity:
         order = [Severity.CRITICAL, Severity.WARNING, Severity.INFO, Severity.OK]

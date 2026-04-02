@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-import dash
-from dash import html, dcc, Input, Output, State
 from datetime import datetime, timedelta
 
+from dash import Input, Output, State, dcc, html
+
 from tracelens.collectors.journal import collect_journal
-from tracelens.schemas.events import Priority
 
 
 def layout():

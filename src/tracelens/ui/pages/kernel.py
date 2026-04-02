@@ -2,11 +2,10 @@
 
 from __future__ import annotations
 
-import dash
-from dash import html, dcc, Input, Output
 import plotly.graph_objects as go
+from dash import Input, Output, dcc, html
 
-from tracelens.collectors.dmesg import collect_dmesg, detect_oom_events, detect_hardware_errors
+from tracelens.collectors.dmesg import collect_dmesg, detect_hardware_errors, detect_oom_events
 
 
 def layout():

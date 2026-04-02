@@ -2,13 +2,9 @@
 
 from __future__ import annotations
 
-import json
+from dash import Input, Output, State, dcc, html
 
-import dash
-from dash import html, dcc, Input, Output, State
-from pathlib import Path
-
-from tracelens.storage import list_cases, resolve_case, load_case_metadata, load_case_findings
+from tracelens.storage import list_cases, load_case_findings, load_case_metadata, resolve_case
 
 
 def layout():

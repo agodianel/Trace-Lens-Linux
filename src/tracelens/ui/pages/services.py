@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-import dash
-from dash import html, dcc, Input, Output
+from dash import Input, Output, dcc, html
 
-from tracelens.collectors.systemd_units import collect_units, collect_failed_units, get_unit_logs
+from tracelens.collectors.systemd_units import collect_failed_units, collect_units, get_unit_logs
 from tracelens.utils.platform import detect_init_system
 
 

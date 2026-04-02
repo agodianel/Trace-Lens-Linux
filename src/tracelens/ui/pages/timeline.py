@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import dash
-from dash import html, dcc, Input, Output, State
-import plotly.graph_objects as go
 from datetime import datetime, timedelta
 
+import plotly.graph_objects as go
+from dash import Input, Output, State, dcc, html
+
 from tracelens.collectors.journal import collect_journal
-from tracelens.schemas.events import Priority
 
 
 def layout():

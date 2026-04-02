@@ -75,6 +75,28 @@ def _render_diagnosis(result: DiagnosisResult) -> None:
     else:
         lines.append("[green]No significant issues detected.[/green]")
 
+    # AI insights
+    if result.ai_summary:
+        lines.append("")
+        lines.append("[bold magenta]AI Analysis:[/bold magenta]")
+        lines.append(f"  {result.ai_summary}")
+
+    if result.ai_root_causes:
+        lines.append("")
+        lines.append("[bold magenta]AI Root Causes:[/bold magenta]")
+        for cause in result.ai_root_causes:
+            lines.append(f"  • {cause}")
+
+    if result.ai_next_steps:
+        lines.append("")
+        lines.append("[bold magenta]AI Suggested Next Steps:[/bold magenta]")
+        for step in result.ai_next_steps:
+            lines.append(f"  → [cyan]{step}[/cyan]")
+
+    if result.ai_summary or result.ai_root_causes or result.ai_next_steps:
+        lines.append("")
+        lines.append("[dim italic]⚠ AI output is advisory only. Verify against evidence.[/dim italic]")
+
     console.print(
         Panel(
             "\n".join(lines),

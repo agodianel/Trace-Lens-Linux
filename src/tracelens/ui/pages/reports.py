@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import dash
-from dash import html, dcc, Input, Output
 from pathlib import Path
+
+from dash import html
 
 from tracelens.storage import list_cases
 

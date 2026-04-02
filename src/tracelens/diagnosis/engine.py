@@ -85,6 +85,36 @@ def _run_diagnosis(
     else:
         result.summary = "No significant issues detected"
 
+    # AI-powered analysis (if enabled and there are findings)
+    if findings:
+        result = _enrich_with_ai(result)
+
+    return result
+
+
+def _enrich_with_ai(result: DiagnosisResult) -> DiagnosisResult:
+    """Call AI provider to add summary, root causes, and next steps."""
+    from tracelens.ai import get_ai_provider
+
+    provider = get_ai_provider()
+    if not provider.is_available():
+        return result
+
+    try:
+        result.ai_summary = provider.summarize_incident(result)
+    except Exception:
+        pass
+
+    try:
+        result.ai_root_causes = provider.suggest_root_causes(result)
+    except Exception:
+        pass
+
+    try:
+        result.ai_next_steps = provider.suggest_next_steps(result)
+    except Exception:
+        pass
+
     return result
 
 

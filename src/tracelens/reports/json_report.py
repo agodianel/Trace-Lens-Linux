@@ -30,5 +30,9 @@ def generate_json(
 
     if result.ai_summary:
         report["ai_summary"] = result.ai_summary
+    if result.ai_root_causes:
+        report["ai_root_causes"] = result.ai_root_causes
+    if result.ai_next_steps:
+        report["ai_next_steps"] = result.ai_next_steps
 
     return json.dumps(report, indent=2, default=str)
