@@ -274,21 +274,22 @@ AI never modifies raw evidence, never deletes data, and all AI outputs are clear
 # 1. Install the AI dependencies
 uv sync --extra ai
 
-# 2. Set your API key and provider
-export ANTHROPIC_API_KEY="sk-ant-your-key-here"
-export TRACELENS_AI_PROVIDER=anthropic
+# 2. Activate with one command (prompts for your API key)
+tracelens ai activate
 
 # 3. Verify
 tracelens doctor
 # The AI line should show ✓ instead of "not configured"
 ```
 
-To persist across sessions, add the exports to your shell config:
+The `activate` command writes your settings to `settings.toml` and saves the API key to your shell config (`~/.bashrc` or `~/.zshrc`). If `ANTHROPIC_API_KEY` is already in your environment, it detects it automatically.
 
 ```bash
-echo 'export ANTHROPIC_API_KEY="sk-ant-your-key-here"' >> ~/.bashrc
-echo 'export TRACELENS_AI_PROVIDER=anthropic' >> ~/.bashrc
-source ~/.bashrc
+# Check AI status
+tracelens ai status
+
+# Disable AI
+tracelens ai deactivate
 ```
 
 ---
