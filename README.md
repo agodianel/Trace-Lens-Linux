@@ -1,8 +1,21 @@
 # TraceLens
 
+[![CI](https://github.com/agodianel/Trace-Lens-Linux/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/agodianel/Trace-Lens-Linux/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-84CC16.svg)](LICENSE)
+
+![TraceLens banner](docs/banner.svg)
+
 **Understand what your system is doing, why it failed, and what changed — from one tool.**
 
 TraceLens is a local-first diagnostics platform for Linux and macOS. It captures system evidence, diagnoses incidents, generates reports, and provides a browser dashboard — all without requiring any cloud service or AI API key.
+
+**At a glance**
+
+- Capture logs, kernel messages, service state, resource pressure, and package changes into a structured case
+- Diagnose common incident patterns offline, then optionally enrich results with AI
+- Generate Markdown, HTML, JSON, or text reports for sharing and archiving
+- Explore cases in a browser with Overview, Timeline, Services, Reports, Diff, Terminal, and AI Insights pages
 
 ---
 
