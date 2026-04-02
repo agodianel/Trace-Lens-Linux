@@ -86,4 +86,4 @@ The doctor command checks for each tool's availability and reports what features
 
 ## Contributing Distro Support
 
-If TraceLens doesn't work on your distribution, please open an issue using the [Distro Compatibility template](https://github.com/yourusername/tracelens-linux/issues/new?template=distro_compatibility.md). Pull requests adding support for new init systems or package managers are welcome.
+If TraceLens doesn't work on your distribution, please open an issue using the [Distro Compatibility template](https://github.com/agodianel/Trace-Lens-Linux/issues/new?template=distro_compatibility.md). Pull requests adding support for new init systems or package managers are welcome.

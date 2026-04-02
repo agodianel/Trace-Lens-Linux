@@ -12,7 +12,7 @@ TraceLens is configured entirely through environment variables. No config files 
 | `TRACELENS_AI_PROVIDER` | `disabled` | AI provider: `disabled`, `anthropic` |
 | `TRACELENS_AI_MODEL` | `claude-sonnet-4-20250514` | Model to use for AI analysis |
 | `TRACELENS_REDACT_PATTERNS` | _(empty)_ | Extra regex patterns for redaction, comma-separated |
-| `TRACELENS_DASHBOARD_PORT` | `8050` | Port for the local dashboard |
+| `TRACELENS_DASHBOARD_PORT` | `8765` | Port for the local dashboard |
 | `TRACELENS_DASHBOARD_HOST` | `127.0.0.1` | Dashboard bind address (keep as localhost) |
 | `ANTHROPIC_API_KEY` | _(none)_ | API key for Anthropic (if AI enabled) |
 

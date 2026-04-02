@@ -188,13 +188,15 @@ uv run tracelens ui --open
 ```
 
 Opens a local browser dashboard with:
-- **Overview** — system health, recent incidents, failed services
-- **Timeline** — correlated events on a time axis
-- **Services** — systemd unit analysis with failure history
-- **Logs** — filterable log explorer
+- **Overview** — system health, quick actions (capture/diagnose/doctor), recent cases
+- **Timeline** — system events plotted by severity over time with stats summary
+- **Services** — clickable service list with name/state filters and log viewer
+- **Logs** — filterable log explorer with priority, unit, and keyword search
 - **Kernel** — hardware events, driver issues, OOM detection
-- **Reports** — generated reports with export
+- **Reports** — interactive case browser with inline findings viewer and action buttons
 - **Diff** — compare two captures or boots
+- **Terminal** — run TraceLens commands directly from the dashboard
+- **AI Insights** — optional AI-powered root cause analysis viewer
 
 ### Compare system states
 
@@ -252,7 +254,7 @@ Pattern-based analysis that runs entirely offline:
 Structured outputs in Markdown, HTML, JSON, or plain text — ready to attach to a GitHub issue, send to a team, or archive.
 
 ### Dashboard
-Local Dash/Plotly web app with interactive charts, filterable logs, service health visualization, and timeline correlation.
+Local Dash/Plotly web app with interactive charts, filterable logs, service health visualization, timeline correlation, a built-in command runner, and AI insights viewer. Every diagnostic action can be triggered from the browser.
 
 ---
 

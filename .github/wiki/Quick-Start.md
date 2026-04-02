@@ -66,13 +66,16 @@ tracelens report latest --format text
 tracelens ui
 ```
 
-Opens a local dashboard at `http://localhost:8050` with:
-- System overview with health indicators
-- Interactive log timeline
-- Service status cards
+Opens a local dashboard at `http://localhost:8765` with:
+- System overview with health indicators and quick action buttons
+- Interactive event timeline with severity stats
+- Clickable service list with filters and log viewer
 - Filterable log viewer
 - Kernel event analysis
+- Interactive case browser with inline findings and reports
 - Case comparison (diff)
+- Built-in command runner (Terminal)
+- AI insights viewer
 
 ## Next Steps
 

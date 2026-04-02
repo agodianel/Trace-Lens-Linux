@@ -50,7 +50,7 @@ TraceLens includes a configurable redaction engine (`tracelens.utils.redaction`)
 
 ### Dashboard security
 
-- The dashboard runs on `localhost:8050` by default.
+- The dashboard runs on `localhost:8765` by default.
 - It binds to `127.0.0.1` only — not accessible from other machines on the network.
 - No authentication is required because it's local-only.
 - **Do not expose the dashboard port to the network** unless you add a reverse proxy with authentication.
@@ -66,7 +66,7 @@ TraceLens includes a configurable redaction engine (`tracelens.utils.redaction`)
 If you discover a security vulnerability in TraceLens, please report it responsibly:
 
 1. **Do NOT open a public GitHub issue.**
-2. Email: **security@tracelens.dev** (or use [GitHub Security Advisories](https://github.com/yourusername/tracelens-linux/security/advisories/new))
+2. Email: **security@tracelens.dev** (or use [GitHub Security Advisories](https://github.com/agodianel/Trace-Lens-Linux/security/advisories/new))
 3. Include:
    - Description of the vulnerability
    - Steps to reproduce

@@ -55,6 +55,19 @@ Cases stored as human-inspectable files:
 
 Dash + Plotly app with callback-based pages. Each page module exposes `layout()` and `register_callbacks(app)`.
 
+Pages:
+- **Overview** — system health cards, quick action buttons, recent cases
+- **Timeline** — journal event scatter plot with stats
+- **Services** — clickable service list with filters and log viewer
+- **Logs** — filterable log explorer
+- **Kernel** — kernel message analysis
+- **Reports** — interactive case browser with inline findings and reports
+- **Diff** — side-by-side case comparison
+- **Terminal** — command runner for executing tracelens commands from the browser
+- **AI Insights** — AI analysis viewer with case selector
+
+All command execution from the dashboard uses `subprocess.run` with the `tracelens` binary, whitelisted commands, and parameter validation.
+
 ## AI Layer
 
 Optional adapter pattern:

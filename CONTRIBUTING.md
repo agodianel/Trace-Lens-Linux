@@ -3,8 +3,8 @@
 ## Development Setup
 
 ```bash
-git clone https://github.com/yourusername/tracelens-linux.git
-cd tracelens-linux
+git clone https://github.com/agodianel/Trace-Lens-Linux.git
+cd Trace-Lens-Linux
 uv sync --extra dev
 ```
 
@@ -26,7 +26,12 @@ uv run ruff format src/ tests/
 ## Project Structure
 
 - `src/tracelens/` — main package
-- `ui/` — Dash dashboard
+  - `collectors/` — system data collectors (journal, dmesg, systemd, etc.)
+  - `diagnosis/` — pattern-based analysis engine
+  - `reports/` — report generators (markdown, HTML, JSON, text)
+  - `ui/` — Dash dashboard (overview, timeline, services, logs, kernel, reports, diff, terminal, AI insights)
+  - `ai/` — optional AI provider integration
+  - `schemas/` — Pydantic models for all data types
 - `tests/` — unit and integration tests
 - `docs/` — documentation
 - `packaging/` — systemd templates, AUR

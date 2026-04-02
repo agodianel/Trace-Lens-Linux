@@ -4,7 +4,7 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc="Local-first Linux diagnostics platform"
 arch=('any')
-url="https://github.com/yourusername/tracelens-linux"
+url="https://github.com/agodianel/Trace-Lens-Linux"
 license=('MIT')
 depends=('python>=3.11' 'python-typer' 'python-rich' 'python-pydantic' 'python-dash' 'python-plotly')
 makedepends=('python-build' 'python-installer' 'python-hatchling')

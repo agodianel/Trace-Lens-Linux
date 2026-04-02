@@ -21,8 +21,8 @@ This installs `tracelens` as an isolated tool available system-wide.
 ## Install from Source
 
 ```bash
-git clone https://github.com/yourusername/tracelens-linux.git
-cd tracelens-linux
+git clone https://github.com/agodianel/Trace-Lens-Linux.git
+cd Trace-Lens-Linux
 uv sync
 ```
 
