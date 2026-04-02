@@ -9,6 +9,14 @@ from dash import Input, Output, State, dcc, html, no_update
 from tracelens.storage import list_cases, load_case_findings, resolve_case
 
 
+def _tracelens_bin() -> str:
+    """Return the path to the tracelens entry-point script."""
+    import sys
+    from pathlib import Path as _Path
+
+    return str(_Path(sys.executable).parent / "tracelens")
+
+
 def layout():
     cases = list_cases()
     options = [
@@ -428,11 +436,10 @@ def register_callbacks(app):
 def _run_tracelens_action(args: list[str]) -> html.Div:
     """Run a tracelens subcommand safely and return status."""
     import subprocess
-    import sys
 
     try:
         result = subprocess.run(
-            [sys.executable, "-m", "tracelens", *args],
+            [_tracelens_bin(), *args],
             capture_output=True,
             text=True,
             timeout=60,

@@ -114,9 +114,12 @@ def get_kernel_version() -> str:
 
 def get_hostname() -> str:
     result = run_cmd(["hostname"])
-    if result.returncode == 0:
+    if result.returncode == 0 and result.stdout.strip():
         return result.stdout.strip()
-    return ""
+    # Fallback when hostname binary is not installed
+    import socket
+
+    return socket.gethostname()
 
 
 def get_distro() -> str:

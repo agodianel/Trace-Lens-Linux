@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from pathlib import Path
 
 import plotly.graph_objects as go
 from dash import Input, Output, dcc, html, no_update
@@ -12,6 +13,11 @@ from tracelens.collectors.boot import get_distro, get_hostname, get_kernel_versi
 from tracelens.collectors.resources import collect_resources
 from tracelens.collectors.systemd_units import collect_failed_units
 from tracelens.storage import list_cases
+
+
+def _tracelens_bin() -> str:
+    """Return the path to the tracelens entry-point script."""
+    return str(Path(sys.executable).parent / "tracelens")
 
 
 def layout():
@@ -335,7 +341,7 @@ def register_callbacks(app):
 
         try:
             result = subprocess.run(
-                [sys.executable, "-m", "tracelens", *args],
+                [_tracelens_bin(), *args],
                 capture_output=True,
                 text=True,
                 timeout=120,
