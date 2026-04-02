@@ -11,22 +11,37 @@ def layout():
     cases = list_cases()
     options = [{"label": c.case_id, "value": c.case_id} for c in cases]
 
-    return html.Div([
-        html.H2("Case Diff"),
-        html.Div([
-            html.Div([
-                html.Label("Case A:", style={"fontSize": "13px"}),
-                dcc.Dropdown(id="diff-case-a", options=options, style={"width": "300px"}),
-            ], style={"display": "inline-block", "marginRight": "24px"}),
-            html.Div([
-                html.Label("Case B:", style={"fontSize": "13px"}),
-                dcc.Dropdown(id="diff-case-b", options=options, style={"width": "300px"}),
-            ], style={"display": "inline-block", "marginRight": "24px"}),
-            html.Button("Compare", id="diff-compare", n_clicks=0,
-                        style={"padding": "6px 16px", "cursor": "pointer", "verticalAlign": "bottom"}),
-        ], style={"marginBottom": "20px", "display": "flex", "alignItems": "flex-end", "gap": "8px"}),
-        dcc.Loading(html.Div(id="diff-content")),
-    ])
+    return html.Div(
+        [
+            html.H2("Case Diff"),
+            html.Div(
+                [
+                    html.Div(
+                        [
+                            html.Label("Case A:", style={"fontSize": "13px"}),
+                            dcc.Dropdown(id="diff-case-a", options=options, style={"width": "300px"}),
+                        ],
+                        style={"display": "inline-block", "marginRight": "24px"},
+                    ),
+                    html.Div(
+                        [
+                            html.Label("Case B:", style={"fontSize": "13px"}),
+                            dcc.Dropdown(id="diff-case-b", options=options, style={"width": "300px"}),
+                        ],
+                        style={"display": "inline-block", "marginRight": "24px"},
+                    ),
+                    html.Button(
+                        "Compare",
+                        id="diff-compare",
+                        n_clicks=0,
+                        style={"padding": "6px 16px", "cursor": "pointer", "verticalAlign": "bottom"},
+                    ),
+                ],
+                style={"marginBottom": "20px", "display": "flex", "alignItems": "flex-end", "gap": "8px"},
+            ),
+            dcc.Loading(html.Div(id="diff-content")),
+        ]
+    )
 
 
 def register_callbacks(app):
@@ -71,13 +86,28 @@ def register_callbacks(app):
             if resolved_p:
                 rows.append(_diff_row("Resolved", ", ".join(resolved_p), "", highlight="green"))
 
-        table = html.Table([
-            html.Thead(html.Tr([
-                html.Th("Field"), html.Th(case_a), html.Th(case_b),
-            ], style={"background": "#f6f8fa"})),
-            html.Tbody(rows),
-        ], style={"width": "100%", "borderCollapse": "collapse", "background": "white",
-                   "boxShadow": "0 1px 3px rgba(0,0,0,0.08)", "borderRadius": "6px"})
+        table = html.Table(
+            [
+                html.Thead(
+                    html.Tr(
+                        [
+                            html.Th("Field"),
+                            html.Th(case_a),
+                            html.Th(case_b),
+                        ],
+                        style={"background": "#f6f8fa"},
+                    )
+                ),
+                html.Tbody(rows),
+            ],
+            style={
+                "width": "100%",
+                "borderCollapse": "collapse",
+                "background": "white",
+                "boxShadow": "0 1px 3px rgba(0,0,0,0.08)",
+                "borderRadius": "6px",
+            },
+        )
 
         return table
 
@@ -91,8 +121,11 @@ def _diff_row(label: str, val_a: str, val_b: str, highlight: str = "") -> html.T
     elif val_a != val_b:
         style_b = {"color": "#fd7e14", "fontWeight": "bold"}
 
-    return html.Tr([
-        html.Td(label, style={"fontWeight": "bold", "padding": "8px"}),
-        html.Td(val_a, style={"padding": "8px"}),
-        html.Td(val_b, style={"padding": "8px", **style_b}),
-    ], style={"borderBottom": "1px solid #e9ecef"})
+    return html.Tr(
+        [
+            html.Td(label, style={"fontWeight": "bold", "padding": "8px"}),
+            html.Td(val_a, style={"padding": "8px"}),
+            html.Td(val_b, style={"padding": "8px", **style_b}),
+        ],
+        style={"borderBottom": "1px solid #e9ecef"},
+    )
