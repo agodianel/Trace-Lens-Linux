@@ -23,6 +23,7 @@ class ServiceSettings(BaseModel):
 class AISettings(BaseModel):
     enabled: bool = False
     provider: str = "none"
+    api_key: str = ""
 
 
 class Settings(BaseModel):

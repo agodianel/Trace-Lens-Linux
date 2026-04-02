@@ -44,7 +44,7 @@ def ensure_dirs(settings: Settings) -> None:
         (base / subdir).mkdir(parents=True, exist_ok=True)
 
 
-def save_ai_settings(*, enabled: bool, provider: str) -> Path:
+def save_ai_settings(*, enabled: bool, provider: str, api_key: str = "") -> Path:
     """Write AI section to settings.toml, preserving other sections."""
     storage = get_storage_path()
     config_dir = storage / "config"
@@ -79,6 +79,8 @@ def save_ai_settings(*, enabled: bool, provider: str) -> Path:
     new_lines.append("[ai]")
     new_lines.append(f"enabled = {'true' if enabled else 'false'}")
     new_lines.append(f'provider = "{provider}"')
+    if api_key:
+        new_lines.append(f'api_key = "{api_key}"')
     new_lines.append("")
 
     config_file.write_text("\n".join(new_lines))

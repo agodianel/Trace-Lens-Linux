@@ -9,15 +9,21 @@ from tracelens.schemas.findings import DiagnosisResult
 
 
 class AnthropicProvider(AIProvider):
-    def __init__(self):
+    def __init__(self, api_key: str | None = None):
         self._client = None
+        self._explicit_key = api_key
 
     def _get_client(self):
         if self._client is None:
             try:
                 import anthropic
 
-                api_key = os.environ.get("ANTHROPIC_API_KEY")
+                # Priority: explicit key > env var > settings file
+                api_key = self._explicit_key or os.environ.get("ANTHROPIC_API_KEY")
+                if not api_key:
+                    from tracelens.config import get_ai_settings
+
+                    api_key = get_ai_settings().api_key or None
                 if not api_key:
                     return None
                 self._client = anthropic.Anthropic(api_key=api_key)
