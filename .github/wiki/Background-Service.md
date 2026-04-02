@@ -1,6 +1,6 @@
 # Background Service
 
-TraceLens can run as a systemd service to continuously capture system state, catching transient issues that happen while you're away.
+TraceLens can run as a background service to continuously capture system state, catching transient issues that happen while you're away. On Linux it uses systemd; macOS support uses launchd.
 
 ## Quick Setup (User Service)
 

@@ -1,6 +1,6 @@
 # Architecture
 
-TraceLens Linux follows a modular pipeline architecture:
+TraceLens follows a modular pipeline architecture:
 
 ```
 Collectors → Normalizers (Pydantic) → Diagnosis Engine → Reports / Dashboard
@@ -8,7 +8,7 @@ Collectors → Normalizers (Pydantic) → Diagnosis Engine → Reports / Dashboa
 
 ## Collectors
 
-Each collector wraps a Linux subsystem and produces Pydantic models:
+Each collector wraps a system subsystem and produces Pydantic models:
 
 - **journal.py** — `journalctl` JSON output → `JournalEvent`
 - **dmesg.py** — `dmesg` output → `KernelEvent`

@@ -4,7 +4,7 @@ TraceLens generates useful diagnosis without any external API. The diagnosis eng
 
 ## How it works
 
-1. Collectors gather evidence from Linux subsystems
+1. Collectors gather evidence from system subsystems
 2. Evidence is normalized into Pydantic models
 3. Pattern detectors analyze the evidence
 4. Findings are generated with severity, confidence, and recommendations

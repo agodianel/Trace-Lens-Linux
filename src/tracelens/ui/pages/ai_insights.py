@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from dash import Input, Output, State, dcc, html, no_update
+from dash import Input, Output, State, dcc, html
 
 from tracelens.config import get_ai_settings, save_ai_settings
 from tracelens.storage import list_cases, resolve_case
@@ -208,7 +208,7 @@ def register_callbacks(app):
             api_key = existing.api_key
 
         try:
-            path = save_ai_settings(enabled=enabled, provider=provider, api_key=api_key)
+            save_ai_settings(enabled=enabled, provider=provider, api_key=api_key)
             parts = [
                 html.Span(
                     "\u2713 Settings saved. ",

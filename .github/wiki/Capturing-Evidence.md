@@ -1,6 +1,6 @@
 # Capturing Evidence
 
-The `tracelens capture` command collects structured evidence from your Linux system into a local case directory.
+The `tracelens capture` command collects structured evidence from your system into a local case directory.
 
 ## Basic Usage
 

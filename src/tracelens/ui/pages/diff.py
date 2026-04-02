@@ -9,7 +9,7 @@ from pathlib import Path
 import plotly.graph_objects as go
 from dash import Input, Output, State, dcc, html
 
-from tracelens.schemas.events import JournalEvent, Priority
+from tracelens.schemas.events import JournalEvent
 from tracelens.schemas.findings import DiagnosisResult, Severity
 from tracelens.storage import list_cases, load_case_findings, load_case_metadata, resolve_case
 
@@ -435,7 +435,7 @@ def _journal_stats_section(stats_a: dict | None, stats_b: dict | None, id_a: str
             go.Bar(
                 name=id_a[:20],
                 x=levels,
-                y=[pri_a.get(l, 0) for l in levels],
+                y=[pri_a.get(lv, 0) for lv in levels],
                 marker_color="rgba(23,162,184,0.7)",
             )
         )
@@ -443,7 +443,7 @@ def _journal_stats_section(stats_a: dict | None, stats_b: dict | None, id_a: str
             go.Bar(
                 name=id_b[:20],
                 x=levels,
-                y=[pri_b.get(l, 0) for l in levels],
+                y=[pri_b.get(lv, 0) for lv in levels],
                 marker_color="rgba(40,167,69,0.7)",
             )
         )

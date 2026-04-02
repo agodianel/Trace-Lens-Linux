@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from dash import Input, Output, State, dcc, html
+from dash import dcc, html
 
 from tracelens.config import get_storage_path, load_settings
 

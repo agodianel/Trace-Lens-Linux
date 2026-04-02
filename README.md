@@ -4,7 +4,7 @@
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-84CC16.svg)](LICENSE)
 
-![TraceLens banner](docs/banner.svg)
+![TraceLens banner](docs/banner.png)
 
 **Understand what your system is doing, why it failed, and what changed — from one tool.**
 
@@ -45,11 +45,11 @@ Services restart. Disks fill up. Network hiccups cause cascading failures. You w
 
 ## What TraceLens Actually Does
 
-TraceLens unifies the fragmented Linux debugging experience into one coherent workflow:
+TraceLens unifies the fragmented Linux/macOS debugging experience into one coherent workflow:
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                    Your Linux System                         │
+│                        Your System                           │
 │                                                              │
 │  journalctl ─┐                                               │
 │  dmesg ──────┤                                               │
@@ -243,7 +243,7 @@ The service runs with minimal overhead: periodic snapshots, failure detection, a
 ## How It Works
 
 ### Collectors
-Gather evidence from Linux subsystems:
+Gather evidence from system subsystems:
 - **journald** — system logs with priority, unit, and boot filtering
 - **dmesg** — kernel messages, hardware events, OOM detection
 - **systemd** — unit states, failures, restart counts
@@ -360,8 +360,8 @@ provider = "none"  # "anthropic", "openai"
 ## Requirements
 
 - Python 3.11+
-- Linux with systemd (most modern distributions)
-- `journalctl`, `systemctl`, `dmesg` accessible
+- Linux with systemd (most modern distributions) or macOS
+- `journalctl`, `systemctl`, `dmesg` accessible (Linux); `log`, `sysctl` (macOS)
 - No root required for basic usage (some collectors benefit from elevated access)
 
 ---

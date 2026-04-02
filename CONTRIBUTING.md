@@ -1,4 +1,4 @@
-# Contributing to TraceLens Linux
+# Contributing to TraceLens
 
 ## Development Setup
 
