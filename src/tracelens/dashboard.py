@@ -28,12 +28,12 @@ def run_dashboard(
         threading.Timer(1.5, open_dashboard, args=[h, p]).start()
 
     try:
-        from ui.app import create_app
+        from tracelens.ui.app import create_app
 
         app = create_app()
         app.run(host=h, port=p, debug=False)
-    except ImportError:
-        console.print("[red]Dashboard dependencies not available.[/red]")
+    except ImportError as e:
+        console.print(f"[red]Dashboard import error: {e}[/red]")
         console.print("[dim]Install with: uv sync --extra dev[/dim]")
     except Exception as e:
         console.print(f"[red]Dashboard error: {e}[/red]")
